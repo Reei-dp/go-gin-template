@@ -24,8 +24,9 @@ profile.cov
 go.work
 go.work.sum
 
-# env file
+# env file (generated: docker/.env is produced by docker/sync_compose_from_config.sh)
 .env
+docker/.env
 
 # Editor/IDE
 # .idea/

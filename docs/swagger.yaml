@@ -1,0 +1,47 @@
+basePath: /api
+definitions:
+  root.HealthCheckResponse:
+    properties:
+      database:
+        type: string
+      redis:
+        type: string
+      status:
+        $ref: '#/definitions/root.HealthStatus'
+    type: object
+  root.HealthStatus:
+    enum:
+    - healthy
+    - unhealthy
+    type: string
+    x-enum-varnames:
+    - HealthStatusHealthy
+    - HealthStatusUnhealthy
+info:
+  contact: {}
+  description: Api microservice
+  title: Api microservice
+  version: 1.0.0
+paths:
+  /root/health:
+    get:
+      description: Check database and Redis (same as the FastAPI template).
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/root.HealthCheckResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health check
+      tags:
+      - root
+schemes:
+- http
+swagger: "2.0"

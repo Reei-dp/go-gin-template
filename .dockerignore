@@ -1,0 +1,11 @@
+.git
+.gitignore
+bin
+.env
+!docker/.env
+*.md
+!README.md
+.cursor
+terminals
+coverage.*
+*.out
